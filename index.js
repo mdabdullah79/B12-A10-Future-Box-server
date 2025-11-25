@@ -68,7 +68,7 @@ app.post('/orders', async (req, res) => {
 
 app.get('/pets', async (req, res) => {
   try {
-    const result = await petsCollection.find().toArray();
+    const result = await petsCollection.find().sort({date: -1}).toArray();
     res.send(result);
   } catch (err) {
     res.status(500).send({ error: true, message: err.message });
@@ -117,7 +117,7 @@ app.get('/pets/:id', async (req, res) => {
 app.get('/pets/category/:category', async (req, res) => {
   try {
     const category = req.params.category;
-    const result = await petsCollection.find({ category: category }).toArray();
+    const result = await petsCollection.find({ category: category }).sort({date: -1}).toArray();
     res.send(result);
   } catch (err) {
     res.status(500).send({ error: true, message: err.message });
@@ -126,7 +126,7 @@ app.get('/pets/category/:category', async (req, res) => {
 
 
 app.get('/letest-pets', async (req, res) => {
- const result = await petsCollection.find().sort({date: 'asc'}).limit(6).toArray(); 
+ const result = await petsCollection.find().sort({date: -1}).limit(6).toArray(); 
   res.send(result); 
 });
 
